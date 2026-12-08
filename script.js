@@ -1,30 +1,28 @@
 
-document.addEventListener("DOMContentLoaded", () => {
+const API_URL = "https://elio-ai-api.santahoho078.workers.dev/chat";
 
-  // Update copyright year automatically
-  const copyright = document.querySelector("footer small");
+async function askElio(message) {
+  if (!message.trim()) return "Please enter a message.";
 
-  if (copyright) {
-    copyright.textContent =
-      `© ${new Date().getFullYear()} Elio AI. All rights reserved.`;
-  }
-
-  // Smooth scrolling for internal links
-  document.querySelectorAll('a[href^="#"]').forEach(link => {
-    link.addEventListener("click", event => {
-      const target = document.querySelector(
-        link.getAttribute("href")
-      );
-
-      if (target) {
-        event.preventDefault();
-        target.scrollIntoView({
-          behavior: "smooth",
-          block: "start"
-        });
-      }
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ message })
     });
-  });
 
-  console.log("Elio AI interface initialized.");
-});
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Request failed");
+    }
+
+    return data.reply || "No response received.";
+
+  } catch (error) {
+    console.error("Elio error:", error);
+    return "Sorry! Elio is temporarily unavailable. Please try again.";
+  }
+}
