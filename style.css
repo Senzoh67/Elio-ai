@@ -280,3 +280,81 @@ footer small {
   }
   }
   
+/* ELIO AI CHAT */
+
+.chat-section {
+  max-width: 850px;
+  margin: 80px auto;
+  padding: 30px 20px;
+}
+
+.chat-box {
+  background: #181a20;
+  border: 1px solid #30323a;
+  border-radius: 18px;
+  padding: 18px;
+  margin-top: 25px;
+}
+
+.chat-messages {
+  min-height: 220px;
+  max-height: 400px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 10px;
+}
+
+.elio-message,
+.user-message {
+  padding: 13px 16px;
+  border-radius: 14px;
+  max-width: 85%;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.elio-message {
+  background: #252831;
+  color: #ffffff;
+  align-self: flex-start;
+}
+
+.user-message {
+  background: #e6e8ed;
+  color: #17181c;
+  align-self: flex-end;
+}
+
+.chat-form {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.chat-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid #383b44;
+  background: #101114;
+  color: white;
+  outline: none;
+}
+
+.chat-form button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 12px;
+  background: #e6e8ed;
+  color: #101114;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chat-form button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
