@@ -2,14 +2,15 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --bg: #111318;
-  --panel: #191c23;
-  --panel-hover: #242933;
-  --border: #303540;
-  --text: #f2f4f7;
-  --muted: #929baa;
-  --accent: #dce7f4;
-  --accent-dark: #26394f;
+  --bg: #F5F1E8;
+  --panel: #FFFCF6;
+  --panel-hover: #EEE9DF;
+  --border: #E3DDD1;
+  --text: #33332F;
+  --muted: #858276;
+  --accent: #353832;
+  --accent-light: #E8E1D5;
+  --accent-dark: #FFFFFF;
 }
 
 * {
@@ -44,7 +45,7 @@ button {
 .sidebar {
   width: 275px;
   flex-shrink: 0;
-  background: var(--panel);
+  background: #EFEAE0;
   border-right: 1px solid var(--border);
   padding: 20px 14px;
   display: flex;
@@ -84,8 +85,8 @@ button {
 
 .brand-icon,
 .welcome-logo {
-  background: var(--accent);
-  color: var(--accent-dark);
+  background: var(--accent-light);
+  color: var(--accent);
   display: grid;
   place-items: center;
 }
@@ -109,19 +110,24 @@ button {
 .icon-button:hover,
 .side-link:hover {
   background: var(--panel-hover);
-  color: white;
+  color: var(--text);
 }
 
 .new-session {
   width: 100%;
   padding: 13px;
   background: var(--accent);
-  color: var(--accent-dark);
+  color: white;
   border: none;
   border-radius: 11px;
-  font-weight: 700;
+  font-weight: 600;
   text-align: left;
   margin-bottom: 28px;
+  transition: .2s;
+}
+
+.new-session:hover {
+  background: #50534B;
 }
 
 .new-session span {
@@ -131,7 +137,7 @@ button {
 
 .sidebar-label {
   font-size: 10px;
-  color: #8791a0;
+  color: #918B7F;
   font-weight: 700;
   letter-spacing: 1.3px;
   margin: 10px 9px 12px;
@@ -145,7 +151,7 @@ button {
   width: 100%;
   background: transparent;
   border: none;
-  color: #c5ccd7;
+  color: #626158;
   padding: 11px 10px;
   border-radius: 9px;
   text-align: left;
@@ -153,6 +159,7 @@ button {
   align-items: center;
   gap: 11px;
   font-size: 13px;
+  transition: .2s;
 }
 
 .side-link span {
@@ -162,7 +169,7 @@ button {
 .side-link small {
   margin-left: auto;
   font-size: 9px;
-  color: #9eafc4;
+  color: #918B7F;
 }
 
 .history-section {
@@ -177,13 +184,27 @@ button {
   line-height: 1.6;
 }
 
+.history-row {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin: 3px 0;
+  border-radius: 9px;
+  transition: background .2s;
+}
+
+.history-row:hover {
+  background: var(--panel-hover);
+}
+
 .history-item {
-  width: 100%;
+  flex: 1;
+  min-width: 0;
   padding: 11px;
   border: 0;
   border-radius: 9px;
   background: transparent;
-  color: #c5ccd7;
+  color: #626158;
   text-align: left;
   font-size: 12px;
   overflow: hidden;
@@ -191,8 +212,26 @@ button {
   white-space: nowrap;
 }
 
-.history-item:hover {
-  background: var(--panel-hover);
+.history-item:hover,
+.history-item.active {
+  background: #E6E0D5;
+  color: var(--text);
+}
+
+.history-action {
+  flex-shrink: 0;
+  width: 29px;
+  height: 29px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #858276;
+  font-size: 16px;
+}
+
+.history-action:hover {
+  background: #DED7CA;
+  color: #33332F;
 }
 
 .sidebar-bottom {
@@ -209,7 +248,8 @@ button {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: #34445a;
+  background: #DDD5C7;
+  color: #48483F;
   display: grid;
   place-items: center;
   font-weight: 700;
@@ -245,6 +285,7 @@ button {
   border-bottom: 1px solid var(--border);
   justify-content: space-between;
   padding: 0 25px;
+  background: rgba(255,252,246,.65);
 }
 
 .topbar-left {
@@ -260,6 +301,8 @@ button {
   color: var(--muted);
   font-weight: 400;
 }
+
+/* CHAT AREA */
 
 .chat-area {
   width: 100%;
@@ -285,7 +328,7 @@ button {
 }
 
 .welcome-small {
-  color: #9aabc0;
+  color: #898273;
   font-size: 10px;
   letter-spacing: 2px;
   font-weight: 700;
@@ -295,10 +338,11 @@ button {
 .welcome-area h1 {
   font-size: clamp(27px, 5vw, 43px);
   letter-spacing: -1.8px;
+  color: var(--text);
 }
 
 .welcome-area h1 span {
-  color: #a9bfd9;
+  color: #89816F;
 }
 
 .welcome-description {
@@ -322,16 +366,18 @@ button {
   padding: 17px;
   text-align: left;
   transition: .2s;
+  box-shadow: 0 2px 8px rgba(50,45,35,.025);
 }
 
 .suggestion-card:hover {
-  background: var(--panel-hover);
+  background: #F0EBE1;
   transform: translateY(-2px);
+  border-color: #D1C8B9;
 }
 
 .suggestion-card span {
   display: block;
-  color: #a9bfd9;
+  color: #8C826F;
   font-size: 20px;
   margin-bottom: 13px;
 }
@@ -364,8 +410,8 @@ button {
   align-self: flex-end;
   max-width: 80%;
   padding: 13px 17px;
-  background: #dce7f4;
-  color: #26394f;
+  background: #E4DED2;
+  color: #383830;
   border-radius: 17px 17px 4px 17px;
   font-size: 14px;
   line-height: 1.6;
@@ -387,11 +433,24 @@ button {
   flex-shrink: 0;
   width: 29px;
   height: 29px;
-  background: var(--accent);
-  color: var(--accent-dark);
+  background: var(--accent-light);
+  color: var(--accent);
   border-radius: 9px;
   display: grid;
   place-items: center;
+}
+
+/* COPY BUTTON */
+
+.copy-message {
+  display: block;
+  margin-top: 8px;
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 11px;
 }
 
 /* MESSAGE INPUT */
@@ -405,9 +464,15 @@ button {
 
 .chat-form {
   background: var(--panel);
-  border: 1px solid #3b414d;
+  border: 1px solid #DED8CC;
   border-radius: 17px;
   padding: 15px;
+  box-shadow: 0 5px 20px rgba(50,45,35,.04);
+}
+
+.chat-form:focus-within {
+  border-color: #BEB5A5;
+  box-shadow: 0 5px 22px rgba(50,45,35,.07);
 }
 
 .chat-form input {
@@ -415,13 +480,13 @@ button {
   background: transparent;
   border: none;
   outline: none;
-  color: white;
+  color: var(--text);
   font-size: 14px;
   padding: 5px 3px 16px;
 }
 
 .chat-form input::placeholder {
-  color: #8993a2;
+  color: #A39C8F;
 }
 
 .composer-bottom {
@@ -438,6 +503,10 @@ button {
   color: var(--muted);
 }
 
+.composer-tool:hover {
+  background: var(--panel-hover);
+}
+
 .composer-note {
   margin-left: 8px;
   margin-right: auto;
@@ -451,9 +520,14 @@ button {
   border: none;
   border-radius: 10px;
   background: var(--accent);
-  color: var(--accent-dark);
+  color: white;
   font-size: 22px;
   font-weight: 700;
+  transition: .2s;
+}
+
+.send-button:hover {
+  background: #50534B;
 }
 
 .send-button:disabled {
@@ -463,7 +537,7 @@ button {
 
 .disclaimer {
   text-align: center;
-  color: #788391;
+  color: #A39C8F;
   font-size: 10px;
   margin-top: 12px;
 }
@@ -499,7 +573,7 @@ button {
     display: block;
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,.58);
+    background: rgba(35,32,26,.38);
     z-index: 15;
   }
 
@@ -546,5 +620,9 @@ button {
   .disclaimer {
     font-size: 9px;
   }
+
+  .user-message,
+  .elio-message {
+    max-width: 95%;
   }
-  
+  }
