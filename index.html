@@ -4,10 +4,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#111318">
+  <meta name="theme-color" content="#101216">
   <title>Elio — AI Workspace</title>
   <meta name="description" content="Meet Elio, your creative AI workspace.">
+
   <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="/Elio-ai/manifest.json">
+
 </head>
 <body>
 
@@ -166,6 +169,16 @@
 </div>
 
 <script src="script.js"></script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/Elio-ai/service-worker.js")
+      .catch(error => console.error("Elio SW:", error));
+  });
+}
+</script>
+
 </body>
-            </html>
-            
+                                               </html>
+  
