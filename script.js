@@ -1,5 +1,5 @@
 
-const API_URL = "https://elio-ai-api.santahoho078.workers.dev/chat";
+const API_URL = "https://elio-ai-api.santahohoho078.workers.dev/chat";
 
 async function askElio(message) {
   try {
