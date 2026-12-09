@@ -59,3 +59,43 @@ chatForm.addEventListener("submit", async (event) => {
   chatMessages.scrollTop = chatMessages.scrollHeight;
   chatInput.focus();
 });
+// SIDEBAR CONTROLS
+const sidebar = document.getElementById("sidebar");
+const menuButton = document.getElementById("menuButton");
+const closeSidebar = document.getElementById("closeSidebar");
+const overlay = document.querySelector(".sidebar-overlay");
+
+function openSidebar() {
+  sidebar?.classList.add("open");
+  overlay?.classList.add("show");
+}
+
+function closeSideMenu() {
+  sidebar?.classList.remove("open");
+  overlay?.classList.remove("show");
+}
+
+menuButton?.addEventListener("click", openSidebar);
+closeSidebar?.addEventListener("click", closeSideMenu);
+overlay?.addEventListener("click", closeSideMenu);
+
+// NEW SESSION
+function startNewSession() {
+  const messages = document.getElementById("chatMessages");
+  const input = document.getElementById("chatInput");
+
+  if (messages) {
+    messages.innerHTML =
+      '<div class="elio-message">Hello! I\'m Elio. What would you like to explore today?</div>';
+  }
+
+  if (input) input.value = "";
+
+  closeSideMenu();
+}
+
+document.getElementById("newChatButton")
+  ?.addEventListener("click", startNewSession);
+
+document.getElementById("topNewChat")
+  ?.addEventListener("click", startNewSession);
