@@ -2,6 +2,7 @@
 const API_URL = "https://elio-ai-api.santahohoho078.workers.dev/chat";
 const STORAGE_KEY = "elio_chat_history";
 
+// ELEMENTS
 const chatForm = document.getElementById("chatForm");
 const chatInput = document.getElementById("chatInput");
 const chatMessages = document.getElementById("chatMessages");
@@ -16,12 +17,15 @@ const chatHistory = document.getElementById("chatHistory");
 let sessions = [];
 let activeSessionId = null;
 
+// LOAD SAVED HISTORY
 try {
-  sessions = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+  sessions = Array.isArray(saved) ? saved : [];
 } catch (error) {
   sessions = [];
 }
 
+// AI CONNECTION
 async function askElio(message) {
   try {
     const response = await fetch(API_URL, {
@@ -53,6 +57,7 @@ async function askElio(message) {
   }
 }
 
+// SAVE HISTORY
 function saveSessions() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(sessions));
@@ -61,10 +66,12 @@ function saveSessions() {
   }
 }
 
+// ACTIVE SESSION
 function getActiveSession() {
   return sessions.find(s => s.id === activeSessionId);
 }
 
+// CREATE SESSION
 function createSession() {
   const session = {
     id: Date.now().toString(),
@@ -81,6 +88,32 @@ function createSession() {
   return session;
 }
 
+// COPY RESPONSE BUTTON
+function addCopyButton(element, text) {
+  const copyButton = document.createElement("button");
+
+  copyButton.type = "button";
+  copyButton.className = "copy-message";
+  copyButton.textContent = "Copy";
+  copyButton.setAttribute("aria-label", "Copy response");
+
+  copyButton.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      copyButton.textContent = "Copied!";
+      setTimeout(() => {
+        copyButton.textContent = "Copy";
+      }, 1500);
+    } catch (error) {
+      console.error("Copy failed:", error);
+      copyButton.textContent = "Copy unavailable";
+    }
+  });
+
+  element.appendChild(copyButton);
+}
+
+// ADD MESSAGE
 function addMessage(role, text) {
   const message = document.createElement("div");
 
@@ -90,9 +123,16 @@ function addMessage(role, text) {
   message.textContent = text;
   chatMessages.appendChild(message);
 
+  if (role === "elio") {
+    addCopyButton(message, text);
+  }
+
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+
   return message;
 }
 
+// DISPLAY MESSAGES
 function renderMessages(session) {
   chatMessages.innerHTML = "";
 
@@ -103,50 +143,113 @@ function renderMessages(session) {
   chatMessages.scrollTop = chatMessages.scrollHeight;
 }
 
+// RENDER SIDEBAR HISTORY
 function renderHistory() {
   if (!chatHistory) return;
 
   chatHistory.innerHTML = "";
 
-  sessions.forEach(session => {
-    const button = document.createElement("button");
+  if (sessions.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "empty-history";
+    empty.textContent = "Your conversations will appear here.";
+    chatHistory.appendChild(empty);
+    return;
+  }
 
-    button.className = "history-item";
-    button.textContent = session.title;
-    button.type = "button";
+  sessions.forEach(session => {
+    const row = document.createElement("div");
+    row.className = "history-row";
+
+    const openButton = document.createElement("button");
+    openButton.className = "history-item";
+    openButton.textContent = session.title;
+    openButton.type = "button";
 
     if (session.id === activeSessionId) {
-      button.classList.add("active");
+      openButton.classList.add("active");
     }
 
-    button.addEventListener("click", () => {
+    openButton.addEventListener("click", () => {
       activeSessionId = session.id;
       renderMessages(session);
       renderHistory();
       closeSideMenu();
     });
 
-    chatHistory.appendChild(button);
+    // RENAME BUTTON
+    const renameButton = document.createElement("button");
+    renameButton.className = "history-action";
+    renameButton.textContent = "✎";
+    renameButton.type = "button";
+    renameButton.setAttribute("aria-label", "Rename conversation");
+
+    renameButton.addEventListener("click", event => {
+      event.stopPropagation();
+
+      const newTitle = prompt("Enter a new conversation name:", session.title);
+
+      if (newTitle && newTitle.trim()) {
+        session.title = newTitle.trim().slice(0, 50);
+        saveSessions();
+        renderHistory();
+      }
+    });
+
+    // DELETE BUTTON
+    const deleteButton = document.createElement("button");
+    deleteButton.className = "history-action";
+    deleteButton.textContent = "×";
+    deleteButton.type = "button";
+    deleteButton.setAttribute("aria-label", "Delete conversation");
+
+    deleteButton.addEventListener("click", event => {
+      event.stopPropagation();
+
+      if (!confirm("Delete this conversation?")) return;
+
+      sessions = sessions.filter(s => s.id !== session.id);
+
+      if (activeSessionId === session.id) {
+        activeSessionId = null;
+        showWelcome();
+      }
+
+      saveSessions();
+      renderHistory();
+    });
+
+    row.appendChild(openButton);
+    row.appendChild(renameButton);
+    row.appendChild(deleteButton);
+
+    chatHistory.appendChild(row);
   });
 }
 
+// WELCOME SCREEN
+function showWelcome() {
+  chatMessages.innerHTML =
+    '<div class="elio-message">Hello! I\'m Elio. What would you like to explore today?</div>';
+}
+
+// NEW SESSION
 function startNewSession() {
   activeSessionId = null;
 
-  chatMessages.innerHTML =
-    '<div class="elio-message">Hello! I\'m Elio. What would you like to explore today?</div>';
-
+  showWelcome();
   chatInput.value = "";
 
   renderHistory();
   closeSideMenu();
 }
 
-chatForm.addEventListener("submit", async event => {
+// SEND MESSAGE
+chatForm?.addEventListener("submit", async event => {
   event.preventDefault();
 
   const message = chatInput.value.trim();
-  if (!message) return;
+  if (!message || sendButton.disabled) return;
 
   let session = getActiveSession();
 
@@ -178,27 +281,33 @@ chatForm.addEventListener("submit", async event => {
 
   const loading = addMessage("elio", "Elio is thinking...");
 
-  const reply = await askElio(message);
+  try {
+    const reply = await askElio(message);
 
-  loading.textContent = reply;
+    loading.textContent = reply;
+    addCopyButton(loading, reply);
 
-  session.messages.push({
-    role: "elio",
-    text: reply
-  });
+    session.messages.push({
+      role: "elio",
+      text: reply
+    });
 
-  saveSessions();
-  renderHistory();
+    saveSessions();
+    renderHistory();
 
-  sendButton.disabled = false;
-  sendButton.textContent = "Send";
+  } catch (error) {
+    console.error("Message error:", error);
+    loading.textContent = "Something went wrong. Please try again.";
+  } finally {
+    sendButton.disabled = false;
+    sendButton.textContent = "↑";
 
-  chatMessages.scrollTop = chatMessages.scrollHeight;
-  chatInput.focus();
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+    chatInput.focus();
+  }
 });
 
 // SIDEBAR CONTROLS
-
 function openSidebar() {
   sidebar?.classList.add("open");
   overlay?.classList.add("show");
@@ -214,7 +323,6 @@ closeSidebar?.addEventListener("click", closeSideMenu);
 overlay?.addEventListener("click", closeSideMenu);
 
 // NEW SESSION BUTTONS
-
 document.getElementById("newChatButton")
   ?.addEventListener("click", startNewSession);
 
@@ -222,10 +330,12 @@ document.getElementById("topNewChat")
   ?.addEventListener("click", startNewSession);
 
 // RESTORE LAST CONVERSATION
-
 if (sessions.length > 0) {
   activeSessionId = sessions[0].id;
   renderMessages(sessions[0]);
+} else {
+  showWelcome();
 }
 
 renderHistory();
+                       
