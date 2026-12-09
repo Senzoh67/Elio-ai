@@ -339,3 +339,18 @@ if (sessions.length > 0) {
 
 renderHistory();
                        
+// Elio suggestion cards
+document.querySelectorAll(".suggestion-card").forEach(card => {
+  card.addEventListener("click", () => {
+    const prompt = card.dataset.prompt;
+
+    if (prompt) {
+      const messageInput = document.querySelector("#messageInput");
+
+      if (messageInput) {
+        messageInput.value = prompt;
+        messageInput.focus();
+      }
+    }
+  });
+});
