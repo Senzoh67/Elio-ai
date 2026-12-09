@@ -1,1 +1,12 @@
 
+{
+  "name": "Elio AI",
+  "short_name": "Elio",
+  "description": "Your personal AI assistant",
+  "start_url": "/Elio-ai/",
+  "scope": "/Elio-ai/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#101216",
+  "theme_color": "#101216"
+}
