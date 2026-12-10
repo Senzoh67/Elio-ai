@@ -343,14 +343,11 @@ renderHistory();
 document.querySelectorAll(".suggestion-card").forEach(card => {
   card.addEventListener("click", () => {
     const prompt = card.dataset.prompt;
+    const input = document.querySelector("#messageInput");
 
-    if (prompt) {
-      const messageInput = document.querySelector("#messageInput");
-
-      if (messageInput) {
-        messageInput.value = prompt;
-        messageInput.focus();
-      }
+    if (prompt && input) {
+      input.value = prompt;
+      input.focus();
     }
   });
 });
