@@ -279,7 +279,15 @@ chatForm?.addEventListener("submit", async event => {
   sendButton.disabled = true;
   sendButton.textContent = "Thinking...";
 
-  const loading = addMessage("elio", "Elio is thinking...");
+  const loading = addMessage("elio", "");
+
+loading.innerHTML = `
+  <span class="typing-indicator">
+    <span></span>
+    <span></span>
+    <span></span>
+  </span>
+`;
 
   try {
     const reply = await askElio(message);
@@ -351,3 +359,4 @@ document.querySelectorAll(".suggestion-card").forEach(card => {
     }
   });
 });
+      
