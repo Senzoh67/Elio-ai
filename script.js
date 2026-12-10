@@ -343,7 +343,7 @@ renderHistory();
 document.querySelectorAll(".suggestion-card").forEach(card => {
   card.addEventListener("click", () => {
     const prompt = card.dataset.prompt;
-    const input = document.querySelector("#messageInput");
+    const input = document.querySelector("#chatInput");
 
     if (prompt && input) {
       input.value = prompt;
